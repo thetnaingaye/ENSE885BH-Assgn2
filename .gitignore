@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+build/
+dist/
+develop-eggs/
+*.egg-info/
+
+# macOS
+.DS_Store
+# or ignore everywhere recursively:
+# **/.DS_Store
+
+
+.env
