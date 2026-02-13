@@ -1,0 +1,24 @@
+============ 3: Conntected to Sepolia testnet ============
+
+============ 4: Latest Block Info ============
+Block number                : 10255013
+Block hash                  : 28e034635fb2ff4316cbe569e9d309abe5319a1e0083cd0c4407133c6b2954da
+Timestamp                   : 1771023672 (2026-02-13 23:01:12 UTC)
+Number of transactions      : 79
+Miner address               : 0x0000000000000000000000000000000000000000
+Gas used                    : 10535594
+Gas limit                   : 60000000
+
+============ 5: Specific Block Info ============
+Block number                : 10243170
+Block hash                  : af0d59e4013ddfd0cca35b14bcf9f287ce77bda8ce9c2734cbb32a3ffc185e2a
+Timestamp                   : 1770872004 (2026-02-12 04:53:24 UTC)
+Number of transactions      : 93
+Miner address               : 0xC4bFccB1668d6E464F33a76baDD8C8D7D341e04A
+Gas used                    : 17091592
+Gas limit                   : 60000000
+
+============6: Block Comparison ============
+Time difference between two blocks  (in seconds)    : 151668
+Average gas used per transaction in latest block    : 133361.95
+Average gas used per transaction in specific block  : 183780.56

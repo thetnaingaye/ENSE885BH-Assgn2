@@ -1,0 +1,32 @@
+Connected to Sepolia testnet
+
+============ 7: ETH Balances for 3 Addresses ============
+Address: 0xf25CfADf98Ba5dB0Ce2D04939B665B8232759E8D
+Balance (Wei)  : 209137746054635000
+Balance (Ether): 0.209137746054635
+--------------------------------------------------
+Address: 0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe
+Balance (Wei)  : 4621715671821984500
+Balance (Ether): 4.6217156718219845
+--------------------------------------------------
+Address: 0xAb5801a7D398351b8bE11C439e05C5B3259aeC9B
+Balance (Wei)  : 11412364709317414695
+Balance (Ether): 11.412364709317414695
+--------------------------------------------------
+
+============ 8: Specific Transaction Details ============
+Transaction hash           : 0xa734a7375f9166c04d8951b5698b38f76f5bb92c336c49cdec8e91a8b849fc7e
+From address               : 0x6Cc9397c3B38739daCbfaA68EaD5F5D77Ba5F455
+To address                 : 0xf25CfADf98Ba5dB0Ce2D04939B665B8232759E8D
+Value transferred (ETH)    : 0.0536209
+Gas price (Wei)            : 8223865579
+Gas used                   : 21000
+Transaction fee (Wei)      : 172701177159000
+Block number               : 10243384
+Transaction status         : success
+
+============ 9: Statistics for Last 5 Transactions of 0xf25CfADf98Ba5dB0Ce2D04939B665B8232759E8D ============
+Transactions analyzed       : 5
+Total ETH sent              : 0.151
+Total ETH received          : 0.3068096
+Total fees paid (ETH)       : 0.000292753945365

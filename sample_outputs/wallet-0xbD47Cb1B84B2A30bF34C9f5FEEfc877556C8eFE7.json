@@ -1,0 +1,31 @@
+{
+  "address": "0xbD47Cb1B84B2A30bF34C9f5FEEfc877556C8eFE7",
+  "keystore": {
+    "address": "bD47Cb1B84B2A30bF34C9f5FEEfc877556C8eFE7",
+    "crypto": {
+      "cipher": "aes-128-ctr",
+      "cipherparams": {
+        "iv": "64e31e74077e474da4acbb203baf7143"
+      },
+      "ciphertext": "2858f9c825cfe1d28099000d07073702dceb75a6f175e36f484e3944aee4ee7f",
+      "kdf": "scrypt",
+      "kdfparams": {
+        "dklen": 32,
+        "n": 262144,
+        "r": 8,
+        "p": 1,
+        "salt": "f01b114960ba78b53635d1e56a0e1ae0"
+      },
+      "mac": "d5e4dd21cdb793cf78a0502feb271fbdaad4b9ddab69891844dadaae6bb1477c"
+    },
+    "id": "3040389e-7c2c-442d-ac70-b3d13f5c8ad1",
+    "version": 3
+  },
+  "mnemonic_encrypted": {
+    "kdf": "PBKDF2HMAC-SHA256",
+    "iterations": 390000,
+    "salt_hex": "42ba6bc34482306f05cf1ff5501f86a6",
+    "cipher": "Fernet",
+    "ciphertext": "gAAAAABpj63Ngy75mAEiuL7kZVu7s31uKu4RkhTuzmMa7c18b7YRQrk5FKWsosjPhAEL7cGMIz4JeceHP4ZXJfXSNZUDmgEq2Z1bV8Gf3rhzYfj4pmvmRM2zIIOYG_znjrCFB7PHrHyvEL1Fk8WbQF5eM0qJf9FZHZuaeU3Nep7sSTMlqEw2OtNXweWWsA1iqp8sw-s3QDIY"
+  }
+}

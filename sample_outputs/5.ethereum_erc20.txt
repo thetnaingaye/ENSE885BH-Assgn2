@@ -1,0 +1,21 @@
+Connected to Sepolia testnet
+
+============ 16: Connects to a deployed ERC-20 token contract ============
+Contract address : 0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238
+
+============ 17: Token Information ============
+Token name       : USDC
+Token symbol     : USDC
+Decimals         : 6
+Total supply     : 1061571158918.6233 USDC
+
+============ 18: Token Balances (Human Readable) ============
+Address : 0x12B36dD2043C723543B44eEBF0900764fb17A29c
+Balance : 1111.4 USDC
+--------------------------------------------------
+Address : 0xC5567a5E3370d4DBfB0540025078e283e36A363d
+Balance : 1.00002 USDC
+--------------------------------------------------
+Address : 0xd38AB9f1563316DeD5d3B3d5e727d55f410d492E
+Balance : 268376.953 USDC
+--------------------------------------------------

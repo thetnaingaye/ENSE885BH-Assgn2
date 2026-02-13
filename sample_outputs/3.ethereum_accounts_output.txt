@@ -1,0 +1,36 @@
+Connected to Sepolia testnet
+
+============ 10: New Ethereum Account ============
+Private key (hex)            : 0xb5eab1d0d1e9a0311d763cdcd6114b8d695dcde2f782517746d9d86e01961a2e
+Address                      : 0xAe9975a60e833543ac82b2d8060F05Ec325F35B9
+
+Relationship between private key and address:
+1. Derive public key from private key using elliptic-curve cryptography (secp256k1)
+2. Derive address from public key using the Keccak-256 algorithm.
+Public key (hex)             : 0x9485d841a81eb0cd259523625dc6759ed20891b7cecd72d828df3bf6770aced4e4bedcb06e5820958f683bd64562b89d9518aa43a983ed157ab5c3f1e1926e14
+Keccak-256(public key)       : 0x9f5fbff13df1d79a966dda97ae9975a60e833543ac82b2d8060f05ec325f35b9
+Address derived from hash    : 0xAe9975a60e833543ac82b2d8060F05Ec325F35B9
+
+============ 11: Implements key derivation ============
+mnemonic words      = feature maple neutral sunset anchor okay network reflect elbow someone angry settle
+derived private key = 0x2da83d342bd509b20ae0222f1892da1e69145b86eb214fd44f20d8279d6afd0e
+public key          = 0x782dc7c8cc7fd3c0af0dfb0c27457ae87021ff6936df55dab30f665bc03879a1ff5dce7cc4bb7a2a83777e795446fce3c7d24717d438504f55247ba3251eaa7b
+account address     = 0xbD47Cb1B84B2A30bF34C9f5FEEfc877556C8eFE7
+wallet file saved as   = wallet-0xbD47Cb1B84B2A30bF34C9f5FEEfc877556C8eFE7.json
+keystore password source = ACCOUNT_STORE_PASSWORD (default: my_password)
+
+============ 12: Verifies account ownership ============
+Message                          : ENSE 885BH - Verifies account ownership 
+Signer address                   : 0xAe9975a60e833543ac82b2d8060F05Ec325F35B9
+Signature                        : c5af6e379194a70690d1665427ebe1668d06d18bcbcd0ef2b79dea3965abc16852129236f18b6e8cae73d2b9dfb89e36171bbd6983dac7df30910ed05cdbaf9a1b
+Recovered address                : 0xAe9975a60e833543ac82b2d8060F05Ec325F35B9
+Verified with signer             : True
+Different address                : 0xbD47Cb1B84B2A30bF34C9f5FEEfc877556C8eFE7
+Verified with a different address: False
+
+============ Decrypt Demo ============
+Wallet file                 : wallet-0xbD47Cb1B84B2A30bF34C9f5FEEfc877556C8eFE7.json
+Address                     : 0xbD47Cb1B84B2A30bF34C9f5FEEfc877556C8eFE7
+Decrypted private key       : 0x2da83d342bd509b20ae0222f1892da1e69145b86eb214fd44f20d8279d6afd0e
+Decrypted mnemonic          : feature maple neutral sunset anchor okay network reflect elbow someone angry settle
+Address matches private key : True

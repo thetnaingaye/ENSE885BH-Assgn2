@@ -1,0 +1,32 @@
+Connected to Sepolia testnet
+
+Created sender account for this demo:
+Sender address              : 0x9Cb5cf76283F3B1CAcF41d7b38e3Dc778E90a3B6
+Sender private key (hex)    : 0x808ff528d6671012e139596360cb783360202a9e8ea6f0ab996dbe76b4c94657
+
+============ 13: Construct a raw Ethereum transaction ============
+From address                : 0x9Cb5cf76283F3B1CAcF41d7b38e3Dc778E90a3B6
+To address                  : 0xf25CfADf98Ba5dB0Ce2D04939B665B8232759E8D
+Value (ETH)                 : 0.001
+Gas limit                   : 21000
+Gas price (Wei)             : 5229298313
+Nonce (from network)        : 0
+Chain ID                    : 11155111
+
+============ 14: Sign the transaction ============
+SignedTransaction(raw_transaction=HexBytes('0xf86f80850137b0c28982520894f25cfadf98ba5db0ce2d04939b665b8232759e8d87038d7ea4c68000808401546d72a09b5472d6ef2e2b5e693b1920c9ce0e59ba8ee5b2ab7a86760f37ea3081e942c6a01d615e771c0d46a523beed3893ff9b18022a988850e31aa0af83140648785931'), hash=HexBytes('0x6518a399432759ace1dd90fa4afda0883a6ab3ead18ac71dcb29e6f3cc72aef4'), r=70257699277548426078217006181160240841523822988587990255395770390332100395718, s=13289108749542685825510399193162695814361691113796665127604709149132881156401, v=22310258)
+
+============ 15: Signed transaction in hex and explanation ============
+Signed raw transaction hex  : 0xf86f80850137b0c28982520894f25cfadf98ba5db0ce2d04939b665b8232759e8d87038d7ea4c68000808401546d72a09b5472d6ef2e2b5e693b1920c9ce0e59ba8ee5b2ab7a86760f37ea3081e942c6a01d615e771c0d46a523beed3893ff9b18022a988850e31aa0af83140648785931
+Signed transaction hash     : 0x6518a399432759ace1dd90fa4afda0883a6ab3ead18ac71dcb29e6f3cc72aef4
+
+Signature components (decimal and hex):
+- v         : 22310258 (0x1546d72)
+- r         : 70257699277548426078217006181160240841523822988587990255395770390332100395718 (0x9b5472d6ef2e2b5e693b1920c9ce0e59ba8ee5b2ab7a86760f37ea3081e942c6)
+- s         : 13289108749542685825510399193162695814361691113796665127604709149132881156401 (0x1d615e771c0d46a523beed3893ff9b18022a988850e31aa0af83140648785931)
+
+Signature consists of {v, r, s}:
+- v: Recovery identifier  ref: Appedix F in https://ethereum.github.io/yellowpaper/paper.pdf
+- r: First number in the ECDSA signature.
+- s: Second number in the ECDSA signature.
+- Together, v/r/s prove the tx was signed by the private key owner.
