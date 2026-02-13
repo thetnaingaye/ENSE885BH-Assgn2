@@ -6,12 +6,15 @@ Part A: Account Creation and Key Management (8 points)
 import os
 from dotenv import load_dotenv
 import json
+import base64
 from web3 import Web3
 from eth_account import Account
 from eth_account.messages import encode_defunct
 from eth_keys import keys
 from mnemonic import Mnemonic
-from web3.middleware import SignAndSendRawMiddlewareBuilder
+from cryptography.fernet import Fernet
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
 
 load_dotenv()  # loading env variable
@@ -33,6 +36,78 @@ def derive_address_from_public_key(public_key_hex):
     public_key_hash = web3.keccak(public_key_bytes)
     derived_address = web3.to_checksum_address("0x" + public_key_hash[-20:].hex())
     return public_key_hash.hex(), derived_address
+
+
+def encrypt_mnemonic(mnemonic_words, password):
+    salt = os.urandom(16)
+    key = derive_fernet_key(password, salt, 390000)
+    fernet = Fernet(key)
+    ciphertext = fernet.encrypt(mnemonic_words.encode("utf-8")).decode("utf-8")
+
+    return {
+        "kdf": "PBKDF2HMAC-SHA256",
+        "iterations": 390000,
+        "salt_hex": salt.hex(),
+        "cipher": "Fernet",
+        "ciphertext": ciphertext,
+    }
+
+
+def derive_fernet_key(password, salt, iterations):
+    kdf = PBKDF2HMAC(
+        algorithm=hashes.SHA256(),
+        length=32,
+        salt=salt,
+        iterations=iterations,
+    )
+    return base64.urlsafe_b64encode(kdf.derive(password.encode("utf-8")))
+
+
+def decrypt_mnemonic(encrypted_mnemonic_data, password):
+    salt = bytes.fromhex(encrypted_mnemonic_data["salt_hex"])
+    iterations = int(encrypted_mnemonic_data["iterations"])
+    key = derive_fernet_key(password, salt, iterations)
+    fernet = Fernet(key)
+    plaintext = fernet.decrypt(encrypted_mnemonic_data["ciphertext"].encode("utf-8"))
+    return plaintext.decode("utf-8")
+
+
+def save_encrypted_account_bundle(mnemonic_words, account):
+    password = os.getenv("ACCOUNT_STORE_PASSWORD", "my_password")
+    keystore = account.encrypt(password)
+    encrypted_mnemonic = encrypt_mnemonic(mnemonic_words, password)
+
+    wallet_bundle = {
+        "address": account.address,
+        "keystore": keystore,
+        "mnemonic_encrypted": encrypted_mnemonic,
+    }
+
+    output_file = f"wallet-{account.address}.json"
+    with open(output_file, "w") as f:
+        json.dump(wallet_bundle, f, indent=2)
+
+    return output_file
+
+
+def decrypt_wallet_bundle_demo(wallet_file):
+    print("\n============ Decrypt Demo ============")
+    password = os.getenv("ACCOUNT_STORE_PASSWORD", "my_password")
+
+    with open(wallet_file, "r") as f:
+        data = json.load(f)
+
+    decrypted_private_key = web3.eth.account.decrypt(data["keystore"], password)
+    decrypted_private_key_hex = web3.to_hex(decrypted_private_key)
+    decrypted_mnemonic = decrypt_mnemonic(data["mnemonic_encrypted"], password)
+
+    print("Wallet file                 :", wallet_file)
+    print("Address                     :", data["address"])
+    print("Decrypted private key       :", decrypted_private_key_hex)
+    print("Decrypted mnemonic          :", decrypted_mnemonic)
+
+    account_from_key = Account.from_key(decrypted_private_key_hex)
+    print("Address matches private key :", account_from_key.address.lower() == data["address"].lower())
 
 
 def create_eth_account():
@@ -65,24 +140,17 @@ def create_eth_account_from_mnemoic():
     web3.eth.account.enable_unaudited_hdwallet_features()
     #Generated Acct from Mnemonic
     account = Account.from_mnemonic(words)
-    account_private_key = web3.to_hex(account.key)
+    private_key_hex = web3.to_hex(account.key)
+    public_key_hex = keys.PrivateKey(account.key).public_key.to_hex()
+    print("mnemonic words      =", words)
+    print("derived private key =", private_key_hex)
+    print("public key          =", public_key_hex)
+    print("account address     =", account.address)
 
-    print("mnemoic words        =", words)
-    print("dervied private key  =",account_private_key)
-    print("account address      =" ,account.address)
-
-    dummy_password = "my_password"
-    keystore = account.encrypt(dummy_password)
-
-    print("keystore JSON")
-    print(json.dumps(keystore, indent=2))
-    # Save the encrypted dictionary to a JSON file
-    keystore_filename = f"keystore-{account.address}.json"
-    with open(keystore_filename, "w") as f:
-        json.dump(keystore, f)
-    private_key = web3.eth.account.decrypt(keystore, dummy_password)
-    print("decrypted private key from JSON file =", web3.to_hex(private_key))
-    return words, account
+    encrypted_file = save_encrypted_account_bundle(words, account)
+    print("wallet file saved as   =", encrypted_file)
+    print("keystore password source = ACCOUNT_STORE_PASSWORD (default: my_password)")
+    return words, account, encrypted_file
 
 def verify_account_ownership(signer_account, different_account):
     print("\n============ 12: Verifies account ownership ============")
@@ -106,8 +174,9 @@ def verify_account_ownership(signer_account, different_account):
 
 def main():
     account_1 = create_eth_account()
-    words, account_2 = create_eth_account_from_mnemoic()
+    words, account_2, wallet_file = create_eth_account_from_mnemoic()
     verify_account_ownership(account_1, account_2)
+    decrypt_wallet_bundle_demo(wallet_file)
 
 
 if __name__ == "__main__":
